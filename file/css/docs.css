@@ -1,0 +1,334 @@
+
+
+:root {
+	--book-scale: 1;
+}
+
+
+html,
+body {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	overflow: hidden;
+	background: #eeeeee;
+}
+
+/* Khu vực hiển thị */
+#canvas {
+	width: 100vw;
+	height: 100vh;
+	margin: 0;
+	padding: 20px;
+	box-sizing: border-box;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Vùng chứa sách */
+#book-zoom {
+width: 848px; height: 600px; transform: scale(var(--book-scale)); transform-origin: center center; -webkit-transition: -webkit-transform 0.3s ease; -moz-transition: -moz-transform 0.3s ease; -ms-transition: -ms-transform 0.3s ease; -o-transition: -o-transform 0.3s ease; transition: transform 0.3s ease;
+}
+
+.animated {
+	-webkit-transition: margin-left 0.2s ease-in-out;
+	-moz-transition: margin-left 0.2s ease-in-out;
+	-o-transition: margin-left 0.2s ease-in-out;
+	-ms-transition: margin-left 0.2s ease-in-out;
+	transition: margin-left 0.2s ease-in-out;
+}
+
+/* Toàn bộ cuốn sách: 2 trang A4 */
+.sample-docs {
+	width: 848px;
+	height: 600px;
+	margin: 0;
+}
+
+/* Một trang A4 */
+.sample-docs .page{
+	width:424px;
+	height:600px;
+	background:#f3eee2;
+	overflow:hidden;
+
+	-webkit-box-shadow:0 0 20px rgba(0,0,0,0.2);
+	-moz-box-shadow:0 0 20px rgba(0,0,0,0.2);
+	-ms-box-shadow:0 0 20px rgba(0,0,0,0.2);
+	-o-box-shadow:0 0 20px rgba(0,0,0,0.2);
+	box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+
+/* Ảnh phủ kín trang */
+.sample-docs .page img {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+
+	display: block;
+	object-fit: fill;
+
+	border: 0;
+}
+
+/* Bìa sách */
+.sample-docs .hard {
+	background-color: white;
+	background-image: url("../pics/covers.jpg");
+	background-repeat: no-repeat;
+
+	/*
+	 Chia covers.jpg thành 4 phần bằng nhau.
+	 Không còn phụ thuộc kích thước 471px cũ.
+	*/
+	background-size: 400% 100%;
+}
+
+.sample-docs .p1 {
+	background-position: 0% 0;
+}
+
+.sample-docs .p2 {
+	background-position: 33.333% 0;
+}
+
+.sample-docs .p16 {
+	background: -webkit-gradient(
+		linear,
+		left top,
+		right top,
+		color-stop(0.95, #ffffff),
+		color-stop(1, #dadada)
+	);
+
+	background-image: -webkit-linear-gradient(
+		left,
+		#ffffff 95%,
+		#dadada 100%
+	);
+
+	background-image: -moz-linear-gradient(
+		left,
+		#ffffff 95%,
+		#dadada 100%
+	);
+
+	background-image: -ms-linear-gradient(
+		left,
+		#ffffff 95%,
+		#dadada 100%
+	);
+
+	background-image: -o-linear-gradient(
+		left,
+		#ffffff 95%,
+		#dadada 100%
+	);
+
+	background-image: linear-gradient(
+		to right,
+		#ffffff 95%,
+		#dadada 100%
+	);
+}
+
+.sample-docs .p17 {
+	background-position: 66.666% 0;
+}
+
+.sample-docs .p18 {
+	background-position: 100% 0;
+}
+
+/* Bóng gáy trang bên trái */
+.sample-docs .even .gradient{
+	position:absolute;
+	top:0;
+	right:0;
+	left:auto;
+	width:14px;
+	height:100%;
+	background:linear-gradient(to left,
+		rgba(0,0,0,0.16) 0%,
+		rgba(0,0,0,0.07) 38%,
+		rgba(0,0,0,0) 100%);
+	pointer-events:none;
+	z-index:4;
+}
+
+.sample-docs .odd .gradient{
+	position:absolute;
+	top:0;
+	left:0;
+	width:14px;
+	height:100%;
+	background:linear-gradient(to right,
+		rgba(0,0,0,0.16) 0%,
+		rgba(0,0,0,0.07) 38%,
+		rgba(0,0,0,0) 100%);
+	pointer-events:none;
+	z-index:4;
+}
+
+/* Hiệu ứng phối cảnh khi lật */
+.sample-docs .page-wrapper {
+	-webkit-perspective: 2000px;
+	-moz-perspective: 2000px;
+	-ms-perspective: 2000px;
+	perspective: 2000px;
+}
+
+/* Biểu tượng đang tải */
+.sample-docs .loader {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+
+	width: 22px;
+	height: 22px;
+
+	transform: translate(-50%, -50%);
+
+	background-image: url("../pics/loader.gif");
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+/* Bóng đổ khi lật sách */
+.sample-docs .shadow {
+	-webkit-transition: -webkit-box-shadow 0.5s;
+	-moz-transition: -moz-box-shadow 0.5s;
+	-o-transition: box-shadow 0.5s;
+	-ms-transition: box-shadow 0.5s;
+	transition: box-shadow 0.5s;
+
+	-webkit-box-shadow: 0 0 20px #cccccc;
+	-moz-box-shadow: 0 0 20px #cccccc;
+	-o-box-shadow: 0 0 20px #cccccc;
+	-ms-box-shadow: 0 0 20px #cccccc;
+	box-shadow: 0 0 20px #cccccc;
+}
+
+/* Tabs */
+.sample-docs .tabs {
+	position: relative;
+	top: -22px;
+
+	width: 848px;
+	height: 22px;
+
+	z-index: 1;
+}
+
+.sample-docs .tabs > div {
+	width: 414px;
+	height: 22px;
+	float: left;
+}
+
+.sample-docs .tabs .left {
+	margin-left: 10px;
+	text-align: left;
+}
+
+.sample-docs .tabs .right {
+	margin-right: 10px;
+	text-align: right;
+}
+
+.sample-docs .tabs a {
+	display: inline-block;
+
+	border-width: 5px 20px;
+	-webkit-border-image:
+		url("../pics/tab-off.png") 5 20 5 20 repeat stretch;
+
+	font: bold 11px Arial, sans-serif;
+	line-height: 12px;
+
+	color: #333333;
+	text-shadow: 1px 1px 0 #dddddd;
+	text-decoration: none;
+}
+
+.sample-docs .tabs .on,
+.sample-docs .tabs .on:hover {
+	-webkit-border-image:
+		url("../pics/tab-on.png") 5 20 5 20 repeat stretch;
+
+	cursor: default;
+}
+
+.sample-docs .tabs a:hover {
+	color: black;
+	text-decoration: none;
+	cursor: pointer;
+
+	-webkit-border-image:
+		url("../pics/tab-hover.png") 5 20 5 20 repeat stretch;
+}
+
+
+/* Laptop hoặc màn hình thấp */
+@media screen and (max-height: 720px) {
+	:root {
+		--book-scale: 0.88;
+	}
+}
+
+/* Tablet ngang */
+@media screen and (max-height: 850px) {
+	:root {
+		--book-scale: 0.92;
+	}
+
+	#canvas {
+		padding: 16px;
+	}
+}
+
+/* Tablet dọc */
+@media screen and (max-width: 760px) {
+	:root {
+		--book-scale: 0.7;
+	}
+
+	#canvas {
+		padding: 12px;
+	}
+}
+
+/* Điện thoại lớn */
+@media screen and (max-width: 620px) {
+	:root {
+		--book-scale: 0.56;
+	}
+
+	#canvas {
+		padding: 8px;
+	}
+}
+
+/* Điện thoại nhỏ */
+@media screen and (max-width: 480px) {
+	:root {
+		--book-scale: 0.43;
+	}
+}
+
+/* Điện thoại xoay ngang */
+@media screen and (max-height: 500px) and (max-width: 920px) {
+	:root {
+		--book-scale: 0.55;
+	}
+}
+
